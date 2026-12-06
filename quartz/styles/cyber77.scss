@@ -16,7 +16,7 @@ body {
     background-size: 100vw 100vh;
     background-repeat: no-repeat;
     background-attachment: fixed;
-    --theme-color-1: #FDF7CD;
+    --theme-color-1: #cde7f1;
     --theme-color-2: #bddf44;
     --theme-color-3: #00ECD8;
     --theme-color-4: #3EC840;
@@ -33,6 +33,9 @@ body {
         &:hover {
             color: var(--theme-color-2);
             --highlight: color-mix(in hsl, var(--theme-color-2, var(--custom-color)) 40%, transparent 60%);
+        }
+        &.tag-link {
+            --highlight: color-mix(in hsl, transparent 50%, var(--theme-color-5) 50%);
         }
     }
     h2 > a {
@@ -77,11 +80,13 @@ body {
         
     }
     div.folder-container {
-        background-color: color-mix(in hsl, color-mix(in srgb, black 50%, var(--theme-color-6) 90%) 50%, transparent 90%);
+        background-color: color-mix(in srgb, color-mix(in srgb, black 100%, var(--theme-color-3) 80%) 10%, transparent 100%);
         border-top: 1px solid var(--theme-color-3);
-        color: var(--theme-color-1);
         &:hover {
-            background-color: color-mix(in hsl, color-mix(in srgb, transparent 50%, var(--theme-color-6) 50%) 50%, black 90%);
+            background-color: color-mix(in srgb, color-mix(in srgb, black 100%, var(--theme-color-3) 80%) 50%, transparent 90%);
+        }
+        div > a.folder-title {
+        color: var(--theme-color-1);
         }
     }
 }   

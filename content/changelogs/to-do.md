@@ -8,6 +8,7 @@
 - [-] update templates to current statuses *(ongoing)*
 - [-] ensure ``custom.scss`` and ``customcolors.css`` are simplified (to avoid severe bloat)
 	- [h] additionally, port this theme to the website?
+	- [ ] NOT ENOUGH OPTIMIZATION! GET WEIRDER ABOUT IT!!!
 - [v] fix all mentions of Vital States & tags into Vitality
 - [h] add Sinking *(after Sanity mechanics)*
 - [v] ~~add Charge~~ added: [[changelog v0.1.8]]
@@ -31,3 +32,4 @@
 	- [ ] [[Soul]]
 - [ ] add:
 	- [ ] shields?
+- [ ] finish the Almanac

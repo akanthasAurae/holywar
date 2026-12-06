@@ -41,6 +41,15 @@
       "style": "",
       "contextMenu": true,
       "voidTag": true
+    },
+    {
+      "name": "spanicon",
+      "tag": "span",
+      "attribute": "",
+      "class": "",
+      "style": "s",
+      "contextMenu": false,
+      "voidTag": false
     }
   ]
 }

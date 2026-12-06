@@ -27,9 +27,7 @@ tags:
 <h2 class=cyber>[mike] modified:</h2>
 
 - goo
-- [[this]] <- link
-  - ![[tox.png|icon]]
-	- [[tox.png|icon]]
+
 <h2 class=cyber>[vyx] modified:</h2>
 
 - finally began cleaning up `customcolors.css`, should hopefully be able to point `custom.scss` colors towards variables in ``customcolors.css``
@@ -37,6 +35,7 @@ tags:
 - added class ``pure`` and modified how ``no-mix`` works. pure will return the pure color of the class, no-mix will default it to the callout's normal, mixed color. currently in-progress of adding this towards Quartz
 - did a whole lot of maintenance (ouch)! `customcolors.css` is functional~
 - began work on porting Cyber77 to Quartz as a theme
+- briefly picked this back up in march to fix link colors. #poise
 
 <h2 class=minus>[mike] removed:</h2>
 

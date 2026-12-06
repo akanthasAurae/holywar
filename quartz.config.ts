@@ -9,7 +9,6 @@ import * as Plugin from "./quartz/plugins"
 const config: QuartzConfig = {
   configuration: {
     pageTitle: "Allheim City",
-    subMarquee: "The city that never sleeps.",
     pageTitleSuffix: "",
     enableSPA: true,
     enablePopovers: true,

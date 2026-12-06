@@ -37,9 +37,15 @@ li.task-list-item {
 			border-color: var(--checkbox-color);
 		}	
 	}
-	&[data-task="v"] {
+	&[data-task="v"],&[data-task="c"] {
 		del {
 			color: var(--checkbox-color);
+		}
+	}
+	&[data-task="c"] {
+		--checklist-done-decoration: none;
+		del {
+			--checklist-done-decoration: none;
 		}
 	}
 	&[data-task="x"] {
@@ -53,6 +59,19 @@ li.task-list-item {
 		del {
 			color: var(--checkbox-color);
 			--checklist-done-decoration: line-through;
+		}
+	}
+	&[data-task="n"] {
+		color: var(--color-5);
+		--checkbox-color: var(--color-5);
+		--checklist-done-decoration: none;
+		--checklist-done-color: var(--color-5);
+		input[type="radio"]:checked:after, input[type=checkbox]:checked:after {
+			mask-image:url('data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KCgo8IS0tIExpY2Vuc2U6IENDIEF0dHJpYnV0aW9uLiBNYWRlIGJ5IHdpc2hmb3JnZS5nYW1lczogaHR0cHM6Ly93d3cud2lzaGZvcmdlLmdhbWVzLyAtLT4KPHN2ZyB2ZXJzaW9uPSIxLjEiIGlkPSJJY29ucyIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgCgkgdmlld0JveD0iMCAwIDMyIDMyIiB4bWw6c3BhY2U9InByZXNlcnZlIj4KPHN0eWxlIHR5cGU9InRleHQvY3NzIj4KCS5zdDB7ZmlsbDpub25lO3N0cm9rZTojMDAwMDAwO3N0cm9rZS13aWR0aDoyO3N0cm9rZS1saW5lY2FwOnJvdW5kO3N0cm9rZS1saW5lam9pbjpyb3VuZDtzdHJva2UtbWl0ZXJsaW1pdDoxMDt9Cjwvc3R5bGU+CjxjaXJjbGUgY2xhc3M9InN0MCIgY3g9IjE2IiBjeT0iMTYiIHI9IjEzIi8+CjxsaW5lIGNsYXNzPSJzdDAiIHgxPSI2LjgiIHkxPSI2LjgiIHgyPSIyNS4yIiB5Mj0iMjUuMiIvPgo8L3N2Zz4=');
+		}
+		del {
+			color: var(--checkbox-color);
+			--checklist-done-decoration: none;
 		}
 	}
 }

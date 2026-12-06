@@ -2,14 +2,53 @@
 @use "./cyber77.scss";
 @use "../../content/.obsidian/snippets/customcolors.css" as *;
 
-:root * {
+:root {
   --border: rgba(var(--custom-color), 0.267);
   --bg: rgba(var(--custom-color), 0.063);
+  --custom-color-3: color-mix(in hsl, rgb(var(--custom-color)) 50%, rgb(var(--custom-color-2)) 50%);
 }
 .callout {
   border-color: var(--border);
   background-color: var(--bg);
+  --bg: rgba(var(--custom-color), 0.063);
 }
+body {
+  article{>h1, >h2, >h3, >h4, >h5, >h6, >thead {>a[role=anchor] {color: var(--custom-color);}}};
+
+  a { 
+    &:not(.folder-title) {
+      &.internal,
+      &[role=anchor],
+      &.tag-link,
+      &[class*=""] {
+        --custom-color-3: color-mix(in hsl, rgb(var(--custom-color)) 50%, rgb(var(--custom-color-2)) 50%);
+        --highlight: rgba(var(--custom-color), 0.149);
+        &:hover {
+          color: var(--hover-mix-color);
+          --hover-mix-color: color-mix(in srgb, rgb(var(--custom-hover-mix-color)) 50%, rgb(var(--custom-color)) 50%);
+          }
+        }
+      }
+    }
+    .explorer-content ul li a,
+    .explorer-content ul li div.folder-outer ul.content li > a,
+    div.explorer div.explorer-content li div.folder-outer ul.content li div.folder-outer ul.content {
+        color: var(--gray);
+        text-shadow: none !important;
+        a {
+          color: var(--gray);
+        }
+        li .folder-title {
+          color: var(--theme-color-1);
+        }
+        &:hover {
+        color: var(--darkgray);
+        }
+        &.active {
+        color: var(--dark) !important; 
+        }
+      }
+};
 
 p {
     margin-top: 0.4em;
@@ -176,15 +215,7 @@ body[data-slug*="index"] div.popover{
     &.defense {
       --callout-icon: url('data:image/svg+xml; utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-icon lucide-shield"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg> ');
     }
-    p:not(.no-mix, [data-callout-metadata="no-mix"]) {
-		  color: var(--mixed-color);
-		  --mixed-color: color-mix(in srgb, var(--custom-color) 30%, white 70%);
-		  font-weight:normal;
-    }
-    strong:not(.no-mix, [data-callout-metadata="no-mix"]), em:not(.no-mix, [data-callout-metadata="no-mix"]), b:not(.no-mix, [data-callout-metadata="no-mix"]), i:not(.no-mix, [data-callout-metadata="no-mix"]) {
-      color: var(--mixed-color) ! important;
-		  --mixed-color: color-mix(in srgb, var(--custom-color) 80%, white 20%);
-    }
+    
 }
 
     /* coloring & setting */
@@ -269,6 +300,11 @@ body[data-slug*="index"] div.popover{
         }
 }
 
+
+.callout[data-callout-metadata*="no-mix"] {
+	text-shadow: none;
+}
+
     /* link colors yayyy yay yippie yayyyyyy */
 /* set here link colors! */
 /* quick notes about selectors:
@@ -292,16 +328,7 @@ body[data-slug*="index"] div.popover{
     [¹] this is due to a limitation: I can't select the contents of <a> within css, thus it cannot determine the difference between [[Tremor|Seisimic Shock]] and [[Tremor]] as they both output <a href="Tremor">. and besides, bursts shouldn't need to link back to their statuses since it's likely it'll already be linked somewhere nearby...
     [²] Unlike data-href, which permits spaces in the link in Obsidian, you might need to mess around with selectors to try and 'nab' the href, as quartz parses-links-like-this. Ask me for help if needed
     */
-    .explorer-content ul li a {
-        color: var(--gray) !important;
-        text-shadow: none !important;
-        &:hover {
-        color: var(--darkgray) !important;
-    }
-        &.active {
-        color: var(--dark) !important; 
-        }
-    }
+    
 /* make sure to include both upper & lowercase
     &[href$="Poise"],&[href$="poise"]  {
     color: #c8d0d0;
@@ -309,533 +336,3 @@ body[data-slug*="index"] div.popover{
 	--highlight: #c8d0d026;
   };
 */
-    /* non-status */
-a:not(.folder-title), a[role=anchor], a.tag-link, a.internal {
-     
-    &[href$="Signature"], &[href$="Biography"], &[href$="Menu"], &[href$="Passives"],
-    &[href$="signature"], &[href$="biography"], &[href$="menu"], &[href$="Passives"] {
-        color: #999999;
-	--highlight: #99999926;
-        };
-    &[href$="Rolls"], &[href$="Attributes"], &[href$="Body"], &[href$="Reflexes"], &[href$="Technical"], &[href$="Intelligence"], &[href$="Cool"],
-    &[href$="rolls"], &[href$="attributes"], &[href$="body"], &[href$="reflexes"], &[href$="technical"], &[href$="intelligence"], &[href$="cool"] {
-        color: #45b37c;
-	--highlight: #45b37c26;
-        };
-    &[href$="Inventory"], &[href$="inventory"] {
-        color: #916548;
-	--highlight: #91654826;
-        };
-    &[href$="Cyberware"], &[href$="cyberware"] {
-        color: #bd9b2e;
-	--highlight: #bd9b2e26;
-        };
-    &[href$="Humanity"], &[href$="humanity"] {
-        color: #50c425;
-	--highlight: #50c42526;
-        };
-    &[href$="Humanity-Loss"], &[href$="Low-Humanity"],
-    &[href$="humanity-loss"], &[href$="low-humanity"] {
-        color: #d04339;
-	--highlight: #d0433926;
-        };
-    &[href$="Stats"], &[href$="stats"] {
-        color: #2ebd6e;
-	--highlight: #2ebd6e26;
-        };
-    &[href$="Plus"], &[href$="plus"],
-    &[href$="Positive"], &[href$="positive"],
-    &[href$="positive-modifier"], &[href$="positive modifier"] {
-        color: #42c403;
-	--highlight: #42c40326;
-        };
-    &[href$="Minus"], &[href$="minus"],
-    &[href$="Negative"], &[href$="negative"],
-    &[href$="negative-modifier"], &[href$="negative modifier"] {
-        color: #c42542;
-	--highlight: #c4254226;
-        };
-    &[href$="Combat"], &[href$="combat"],
-    &[href*="Combat"][href$="Down"], &[href*="combat"][href$="down"],
-    &[href*="Combat"][href$="Up"], &[href*="combat"][href$="up"] {
-        color: #e66060;
-	--highlight: #e6606026;
-        };
-    &[href$="Sneak"], &[href$="sneak"] {
-        color: #9a60e6;
-	--highlight: #9a60e626;
-        };
-    &[href$="Mental"], &[href$="mental"],
-    &[href*="Mental"][href$="Down"], &[href*="mental"][href$="down"],
-    &[href*="Mental"][href$="Up"], &[href*="mental"][href$="up"] {
-        color: #60a5e6;
-	--highlight: #60a5e626;
-        };
-    &[href$="Soul"], &[href$="soul"],
-    &[href*="Soul"][href$="Down"], &[href*="soul"][href$="down"],
-    &[href*="Soul"][href$="Up"], &[href*="soul"][href$="up"],
-    &[href$="Soul-Fractures"], &[href$="soul-fractures"],
-    &[href$="Soul-Fractures/"], &[href$="soul-fractures/"],
-    &[href$="Soul-Fracture"], &[href$="soul-fracture"] {
-        color: #b485f9;
-	--highlight: #b485f926;
-        }s
-    &[href$="Defense"], &[href$="defense"],
-    &[href*="Defense"][href$="Down"], &[href*="defense"][href$="down"],
-    &[href*="Defense"][href$="Up"], &[href*="defense"][href$="up"] {
-        color: #e6ac60;
-	--highlight: #e6ac6026;
-        };
-    &[href$="Soul-Stats"], &[href$="S."],
-    &[href$="soul-stats"], &[href$="s."] {
-        color: #7251be;
-	--highlight: #7251be26;
-        };
-    
-}
-
-    /* status */
-a, a[role=anchor] {
-    &[href$="Poise"], &[href$="poise"],
-    &[href$="On-Crit"], &[href$="on-crit"] {
-    color: #c8d0d0;
-	font-weight:bold;
-	--highlight: #c8d0d026;
-  };
-    &[href$="Envenoming"], &[href$="envenoming"] {
-    color: #5c12a5;
-	--highlight: #5c12a526;
-	font-weight:bold; 
-  };
-    &[href*="Poise"][href$="Hemorrhage"],
-    &[href*="poise"][href$="hemorrhage"] {
-    color: #d00b0b;
-	--highlight: #d00b0b26;
-	font-weight:bold; 
-  };
-    &[href*="Poise"][href$="Scorching"],
-    &[href*="poise"][href$="scorching"] {
-    color: #ea5d23;
-	font-weight:bold; 
-	--highlight: #ea5d2326;
-  };
-    &[href$="Scorched"], &[href$="scorched"] {
-    color: #d53f1b;
-    font-weight:bold;
-	--highlight: #d53f1b26;
-  };
-    &[href$="Ignition"], &[href$="ignition"] {
-    color: #fbae09;
-    font-weight:bold;
-	--highlight: #fbae0926;
-  };
-    &[href$="Burn"], &[href$="burn"] {
-    color: #ec8209;
-    font-weight:bold;
-	--highlight: #ec820926;
-  };
-    &[href$="Bloodloss"], &[href$="bloodloss"],
-    &[href$="Vengeance"], &[href$="vengeance"],
-    &[href$="Mark-of-the-Oni"], &[href$="mark-of-the-oni"],
-    &[href$="Unbreakable-Skills"], &[href$="unbreakable-skills"], &[href$="Unbreakable"], &[href$="unbreakable"], &[href$="Unbreakables"], &[href$="unbreakables"] {
-    color: #b1120e;
-    font-weight:bold;
-	--highlight: #b1120e26;
-  };
-    &[href$="Hemorrhage"], &[href$="hemorrhage"] {
-    color: #760e06;
-    font-weight:bold;
-	--highlight: #760e0626;
-  };
-    &[href$="Bloodflame"], &[href$="bloodflame"],
-    /* tags as aliases */
-    &[href$="Enflamed"], &[href$="enflamed"],
-    &[href$="Seared"], &[href$="seared"] {
-    color: var(--custom-color);
-    font-weight:bold;
-	--highlight: #e0060226;
-
-	--custom-color: #470000;
-	--custom-color-2: #e00602;
-	--custom-color-3: color-mix(in srgb, var(--custom-color) 50%, var(--custom-color-2) 50%);
-
-  text-shadow: /* border */
-		1px 0px var(--custom-color-2),
-		0px 1px var(--custom-color-2),
-		-1px 0px var(--custom-color-2),
-		0px -1px var(--custom-color-2),
-		0.5px 0.5px var(--custom-color-2),
-		-0.5px -0.5px var(--custom-color-2),
-		0.5px -0.5px var(--custom-color-2),
-		-0.5px 0.5px var(--custom-color-2),
-		/*shadow */
-		0px 0px 5px var(--custom-color-3),
-		0px 0px 3px var(--custom-color-3),
-		0px 0px 2px var(--custom-color-3),
-		0px 0px 1px var(--custom-color-3);
-    color: var(--custom-color);
-    --highlight: color-mix(in srgb, var(--custom-color-2) 17%, transparent 100%);
-  };
-    &[href$="Vitality"], &[href$="vitality"] {
-    color: #1fdb4e;
-	font-weight:bold;
-	--highlight: #1fdb4e26;
-  };
-    &[href$="Death's-Door"], &[href$="death's-door"],
-    &[href$="Deaths-Door"], &[href$="deaths-door"] {
-    color: #e00000;
-	font-weight:bold;
-	--highlight: #e0000026;
-  };
-    &[href$="Downed"], &[href$="downed"] {
-    color: #ea5f1d;
-	font-weight:bold;
-	--highlight: #ea5f1d26;
-  };
-    &[href*="Door"][href$="Recovery"], &[href*="door"][href$="recovery"] {
-    color: #bfbbbb;
-	--highlight: #bfbbbb26;
-	font-weight:bold;
-  };
-  
-    &[href$="Physical"], &[href$="physical"] {
-    color: #e11414;
-	--highlight: #e1141426;
-	font-weight:bold;
-  };
-    &[href$="Cognitive"], &[href$="cognitive"] {
-    color: #1e84f1;
-	--highlight: #1e84f126;
-	font-weight:bold;
-  };
-  
-    &[href$="Neutral"], &[href$="neutral"],
-    &[href*="Floor"][href*="Power"], &[href*="Floor"][href*="power"],
-    &[href*="Ceiling"][href*="Power"], &[href*="ceiling"][href*="power"],
-    &[href*="Final"][href*="Power"], &[href*="final"][href*="power"]
-     {
-    color: #999999;
-	--highlight: #99999926;
-	font-weight:bold; 
-  };
-    &[href$="Guardbroken"], &[href$="guardbroken"] {
-    color: #641717;
-	--highlight: #64171726;
-	font-weight:bold; 
-  };
-    &[href$="Actions"], &[href$="actions"],
-    &[href$="Action"], &[href$="action"],
-    &[href$="Stun"], &[href$="stun"] {
-    color: #e6a433;
-	font-weight:bold;
-	--highlight: #e6a43326;
-  };
-    &[href$="Tremor"], &[href$="tremor"] {
-    color: #eebc77;
-	--highlight: #eebc7726;
-	font-weight:bold; 
-  };
-    &[href$="Seisimic-Shock"], &[href$="seisimic-shock"] {
-    color: #f2a854;
-	--highlight: #f2a85426;
-	font-weight:bold; 
-  };
-    &[href$="Toxin"], &[href$="toxin"] {
-    color: #3ed43c;
-	--highlight: #3ed43c26;
-	font-weight:bold; 
-  };
-    &[href$="Stealth"], &[href$="stealth"],
-    &[href$="Cloaked"], &[href$="cloaked"],
-    /* temporary support */
-    &[href*="Stealth"][href$="Up"], &[href*="stealth"][href$="up"],
-    &[href*="Stealth"][href$="Down"], &[href*="stealth"][href$="down"] {
-    color: #7549cc;
-	--highlight: #7549cc26;
-	font-weight:bold; 
-  };
-    /* colors only the tags */
-    /* literal nightmare selectors bro */
-    &[href$="void-mechanics/"],&[href$="Void-Mechanics/"],
-    &[href$="Void Mechanics/"],&[href$="void mechanics/"],
-    &[href$="void-statuses/"],&[href$="Void-Statuses/"],
-    &[href$="Void Statuses/"],&[href$="void statuses/"],
-    &[href*="tags"][href*="void"]{
-      /* fancy mcpants */
-    --custom-color: #0c0c16; /* works as the 'bg' color */
-	  --custom-color-2: #bec5cf98;  
-  	--custom-color-3: color-mix(in srgb, var(--custom-color) 50%, var(--custom-color-2) 50%);
-    color: var(--custom-color);
-    text-shadow: /* border */
-		1px 0px var(--custom-color-2),
-		0px 1px var(--custom-color-2),
-		-1px 0px var(--custom-color-2),
-		0px -1px var(--custom-color-2),
-		0.5px 0.5px var(--custom-color-2),
-		-0.5px -0.5px var(--custom-color-2),
-		0.5px -0.5px var(--custom-color-2),
-		-0.5px 0.5px var(--custom-color-2),
-		/*shadow */
-		0px 0px 5px var(--custom-color-3),
-		0px 0px 3px var(--custom-color-3),
-		0px 0px 2px var(--custom-color-3),
-		0px 0px 1px var(--custom-color-3);
-    color: var(--custom-color);
-    --highlight: color-mix(in srgb, var(--custom-color-2) 17%, transparent 100%);
-  };
-    &[href$="Deathblight"], &[href$="deathblight"] {
-    --custom-color: #6c6b79; /* works as the 'bg' color */
-	  --custom-color-2: #0d0d0e;  
-  	--custom-color-3: color-mix(in srgb, var(--custom-color) 50%, var(--custom-color-2) 50%);
-    color: var(--custom-color);
-    text-shadow: /* border */
-		1px 0px var(--custom-color-2),
-		0px 1px var(--custom-color-2),
-		-1px 0px var(--custom-color-2),
-		0px -1px var(--custom-color-2),
-		0.5px 0.5px var(--custom-color-2),
-		-0.5px -0.5px var(--custom-color-2),
-		0.5px -0.5px var(--custom-color-2),
-		-0.5px 0.5px var(--custom-color-2),
-		/*shadow */
-		0px 0px 5px var(--custom-color-2),
-		0px 0px 3px var(--custom-color-2),
-		0px 0px 2px var(--custom-color-2),
-		0px 0px 1px var(--custom-color-2);
-    color: var(--custom-color);
-    --highlight: color-mix(in srgb, var(--custom-color-2) 17%, transparent 100%);
-  };
-    &[href$="Venom"], &[href$="venom"] {
-    color: #582dcd;
-	--highlight: #582dcd26;
-	font-weight:bold; 
-  };
-    &[href*="Tremor"][href$="Hemorrhage"],
-    &[href*="tremor"][href$="hemorrhage"] {
-    color: #d24a28;
-	--highlight: #d24a2826;
-	font-weight:bold; 
-  };
-    &[href*="Seisimic"][href$="Hemorrhage"],
-    &[href*="seisimic"][href$="hemorrhage"] {
-    color: #9f2d1e;
-	--highlight: #9f2d1e26;
-	font-weight:bold; 
-  };
-    &[href$="Stance"], &[href$="stance"] {
-    color: #d5a220;
-	--highlight: #d5a22026;
-	font-weight:bold; 
-  };
-    &[href$="Stancebroken"], &[href$="stancebroken"] {
-    color: #f5c724;
-	--highlight: #f5c72426;
-	font-weight:bold; 
-  };
-    &[href$="Critical-Hit"], &[href$="critical-hit"] {
-    color: #f8db9b;
-	--highlight: #f8db9b26;
-	font-weight:bold; 
-  };
-    &[href$="Sheathed"], &[href$="sheathed"] {
-    color: #c7d2e0;
-	--highlight: #c7d2e026;
-	font-weight:bold; 
-  };
-    &[href$="Unsheathed"], &[href$="unsheathed"] {
-    color: #8db2e2;
-	--highlight: #8db2e226;
-	font-weight:bold; 
-  };
-    &[href*="Awakened"], &[href*="awakened"] {
-    color: #af090f;
-	--highlight: #af090f26;
-	font-weight:bold; 
-  };
-    &[href$="Soul-Fracture-I"], &[href$="soul-fracture-I"], &[href$="soul-fracture-i"] {
-    color: #9c55a3;
-	--highlight: #9c55a326;
-	font-weight:bold; 
-  };
-    &[href$="Soul-Fracture-II"], &[href$="soul-fracture-II"], &[href$="soul-fracture-ii"] {
-    color: #933a76;
-	--highlight: #933a7626;
-	font-weight:bold; 
-  };
-    &[href$="Soul-Fracture-III"], &[href$="soul-fracture-III"], &[href$="soul-fracture-iii"] {
-    color: #ae2354;
-	--highlight: #ae235426;
-	font-weight:bold; 
-  };
-    &[href$="Soul-Fracture-IV"], &[href$="soul-fracture-IV"], &[href$="soul-fracture-iv"] {
-    color: #af1632;
-	--highlight: #af163226;
-	font-weight:bold; 
-  };
-    &[href$="Shattered"], &[href$="shattered"],
-    &[href$="Soul-Fragility"], &[href$="soul-fragility"] {
-    color: #b30b12;
-	--highlight: #b30b1226;
-	font-weight:bold; 
-  };
-    &[href$="Nimius"], &[href$="nimius"],
-    &[href$="Infernal"], &[href$="infernal"],
-    &[href*="Unchained"][href$="Will"], &[href*="unchained"][href$="will"] {
-    color: #c60c31;
-	--highlight: #c60c3126;
-	font-weight:bold; 
-  };
-    &[href$="Aether"], &[href$="aether"],
-    &[href*="Indomitable"][href$="Spirit"], &[href*="indomitable"][href$="spirit"] {
-    color: #5a9cd2;
-	--highlight: #5a9cd226;
-	font-weight:bold; 
-  };
-    &[href$="Aurora"], &[href$="aurora"],
-    &[href$="Aurora-Vitae"], &[href$="aurora-vitae"],
-    &[href$="Divine"], &[href$="divine"],
-    &[href*="Unyielding"][href$="Radiance"], &[href*="unyielding"][href$="radiance"] {
-    color: #e79e5a;
-	--highlight: #e79e5a26;
-	font-weight:bold; 
-  };
-    &[href$="Noctis"], &[href$="noctis"] {
-    color: #ba7ad1;
-	--highlight: #ba7ad126;
-	font-weight:bold; 
-  };
-    &[href$="Radiance"], &[href$="radiance"] {
-    color: #e2ad38;
-	--highlight: #e2ad3826;
-	font-weight:bold; 
-  };
-    &[href$="Blinded"], &[href$="blinded"] {
-    color: #fffa82;
-	--highlight: #fffa8226;
-	font-weight:bold; 
-  };
-    &[href$="Daybreak"], &[href$="daybreak"],
-    &[href$="Daybroken"], &[href$="daybroken"],
-    &[href$="Eruption"], &[href$="eruption"] {
-      /* fancy mcpants */
-    --custom-color: #181102; /* works as the 'bg' color */
-	  --custom-color-2: #ffe4a9;  
-  	--custom-color-3: color-mix(in srgb, var(--custom-color) 50%, var(--custom-color-2) 50%);
-    color: var(--custom-color);
-    text-shadow: /* border */
-		1px 0px var(--custom-color-2),
-		0px 1px var(--custom-color-2),
-		-1px 0px var(--custom-color-2),
-		0px -1px var(--custom-color-2),
-		0.5px 0.5px var(--custom-color-2),
-		-0.5px -0.5px var(--custom-color-2),
-		0.5px -0.5px var(--custom-color-2),
-		-0.5px 0.5px var(--custom-color-2),
-		/*shadow */
-		0px 0px 5px var(--custom-color-3),
-		0px 0px 3px var(--custom-color-3),
-		0px 0px 2px var(--custom-color-3),
-		0px 0px 1px var(--custom-color-3);
-    color: var(--custom-color);
-    --highlight: color-mix(in srgb, var(--custom-color-2) 17%, transparent 100%);
-  };
-  &[href$="Flicker-of-Despair"], &[href$="flicker-of-despair"] {
-      /* fancy mcpants */
-    --custom-color: #0e0d1a; /* works as the 'bg' color */
-	  --custom-color-2: #313e8f;  
-  	--custom-color-3: color-mix(in srgb, var(--custom-color) 50%, var(--custom-color-2) 50%);
-    color: var(--custom-color);
-    text-shadow: /* border */
-		1px 0px var(--custom-color-2),
-		0px 1px var(--custom-color-2),
-		-1px 0px var(--custom-color-2),
-		0px -1px var(--custom-color-2),
-		0.5px 0.5px var(--custom-color-2),
-		-0.5px -0.5px var(--custom-color-2),
-		0.5px -0.5px var(--custom-color-2),
-		-0.5px 0.5px var(--custom-color-2),
-		/*shadow */
-		0px 0px 5px var(--custom-color-3),
-		0px 0px 3px var(--custom-color-3),
-		0px 0px 2px var(--custom-color-3),
-		0px 0px 1px var(--custom-color-3);
-    color: var(--custom-color);
-    --highlight: color-mix(in srgb, var(--custom-color-2) 17%, transparent 100%);
-  };
-  &[href$="Darkness"], &[href$="darkness"] {
-    color: #7b2bb4;
-	--highlight: #7b2bb426;
-	font-weight:bold; 
-  };
-  &[href$="Absolute-Darkness"], &[href$="absolute-darkness"]{
-      /* fancy mcpants */
-    --custom-color: #000105; /* works as the 'bg' color */
-	  --custom-color-2: #35077a;  
-  	--custom-color-3: color-mix(in srgb, var(--custom-color) 50%, var(--custom-color-2) 50%);
-    color: var(--custom-color);
-    text-shadow: /* border */
-		1px 0px var(--custom-color-2),
-		0px 1px var(--custom-color-2),
-		-1px 0px var(--custom-color-2),
-		0px -1px var(--custom-color-2),
-		0.5px 0.5px var(--custom-color-2),
-		-0.5px -0.5px var(--custom-color-2),
-		0.5px -0.5px var(--custom-color-2),
-		-0.5px 0.5px var(--custom-color-2),
-		/*shadow */
-		0px 0px 5px var(--custom-color-3),
-		0px 0px 3px var(--custom-color-3),
-		0px 0px 2px var(--custom-color-3),
-		0px 0px 1px var(--custom-color-3);
-    color: var(--custom-color);
-    --highlight: color-mix(in srgb, var(--custom-color-2) 17%, transparent 100%);
-  };
-  &[href$="Charge"], &[href$="charge"] {
-    color: #3196f2;
-	--highlight: #3196f226;
-	font-weight:bold; 
-  };
-  &[href$="Overcharge"], &[href$="overcharge"] {
-    color: #5df6f6;
-	--highlight: #5df6f626;
-	font-weight:bold; 
-  };
-  &[href$="Sanity"], &[href$="sanity"],
-  &[href$="Sane"], &[href$="sane"] {
-    color: #88dbff;
-	--highlight: #88dbff26;
-	font-weight:bold; 
-  };
-  &[href$="Composed"], &[href$="composed"] {
-    color: #8ea9c7;
-	--highlight: #8ea9c726;
-	font-weight:bold; 
-  };
-  &[href$="Nervous"], &[href$="nervous"] {
-    color: #937f97;
-	--highlight: #937f9726;
-	font-weight:bold; 
-  };
-  &[href$="Delirious"], &[href$="delirious"] {
-    color: #985567;
-	--highlight: #98556726;
-	font-weight:bold; 
-  };
-  &[href$="Panicking"], &[href$="panicking"],
-  &[href$="Panic"], &[href$="panic"] {
-    color: #9e232f;
-	--highlight: #9e232f26;
-	font-weight:bold; 
-  };
-  &[href$="Psychosis"], &[href$="psychosis"],
-  &[href$="Psychotic"], &[href$="psychotic"],
-  &[href$="Deranged"], &[href$="deranged"] {
-    color: #8b101c;
-	--highlight: #8b101c26;
-	font-weight:bold; 
-  };
-}
-
-.callout[data-callout-metadata*="no-mix"] {
-	text-shadow: none;
-}

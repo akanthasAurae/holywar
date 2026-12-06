@@ -1,5 +1,5 @@
 /* defining stuff */
-* :root {
+:root {
 	/*
 		this is what's used in custom statuses/mechanics.
 		for the template, please scroll down to line 168
@@ -22,12 +22,21 @@
 
 	--highlight: rgba(var(--custom-color), 0.15);
 	--link-color: rgb(var(--custom-color));
-	--link-color-hover: color-mix(in hsl, rgb(var(--custom-color)) 50%, rgb(var(--custom-hover-mix-color)) 50%);
+	--hover-color: var(--custom-color);
+	--link-color-hover: color-mix(in hsl, rgb(var(--hover-color)) 50%, rgb(var(--custom-hover-mix-color)) 50%);
+ 	--custom-hover-mix-color: 255, 255, 255;
+	--hover-mix-color: color-mix(in srgb, rgb(var(--custom-hover-mix-color)) 50%, rgb(var(--custom-color)) 50%);
 
+	--tag-background: color-mix(in hsl, rgb(var(--hover-color)) 30%, transparent 100%);
+	--tag-background-hover: color-mix(in hsl, rgb(var(--hover-color)) 40%, transparent 70%);
+	--tag-color-hover: color-mix(in hsl, rgb(var(--hover-color)) 50%, rgb(var(--custom-hover-mix-color)) 50%);
+}
+a.tag {
 	--tag-background: color-mix(in hsl, rgb(var(--custom-color)) 30%, transparent 100%);
-	--tag-background-hover: color-mix(in hsl, rgb(var(--custom-color)) 40%, transparent 70%);
-	--tag-color-hover: color-mix(in hsl, rgb(var(--custom-color)) 50%, rgb(var(--custom-hover-mix-color)) 50%);
-	
+	--tag-background-hover: color-mix(in hsl, rgb(var(--hover-color)) 40%, transparent 70%);
+	--tag-color-hover: color-mix(in hsl, rgb(var(--hover-color)) 50%, rgb(var(--custom-hover-mix-color)) 50%);
+	--custom-color: var(--theme-color-5);
+	--custom-color-2: var(--theme-color-3);
 }
 * {
 	text-shadow: 
@@ -108,6 +117,12 @@ strong {
 .callout[data-callout-metadata*="none"] > .callout-title {
 	display: none !important;
 }
+.callout[data-callout-metadata*="no-icon"] > .callout-title {
+	padding-left: 1vw;
+	> .callout-icon {
+	display: none;
+	}
+}
 
 .callout[data-callout-metadata*="status"] .callout-content > p:nth-child(1) {
 	display: flex;
@@ -175,8 +190,8 @@ span.no-ts {
 /* template */
 .custom, .aliases,
 [data-callout="custom"], [data-callout="aliases"],
-[data-href*="custom name" i], [data-href*="aliases" i], /* both data-href and href need the full name of the status, such as "death's door". 'i' stands for insensitive case. data-href can have spaces. */
-.tag[href*="custom-name" i], .tag[href*="aliases" i] /* href specifically needs hyphenated full names, like "death's-door". */
+[data-href*="custom" i][data-href*="name" i], [data-href*="aliases" i], /* both data-href and href need the full name of the status, such as "custom name" or "custom-name", separated this way. 'i' stands for insensitive case. */
+[href*="custom" i][href*="name" i], [href*="aliases" i]
 {
 	--custom-color: 0, 0, 0; /* set your color here, in RGB */
 	--custom-color-2: 0, 0, 0; /* for text border & shadow in RGB, erase if not needed to avoid bloat. */
@@ -189,7 +204,6 @@ span.no-ts {
 	--text-shadow-1: rgba(var(--custom-color), 0); /* set to 1 if you want text-shadow, erase if not needed to avoid bloat. */
 	--text-shadow-2: rgba(var(--custom-color-2), 0); /* set to 1 if you want text-shadow, erase if not needed to avoid bloat. */
 	--text-shadow-3: rgba(var(--custom-color-2), 0); /* set to 0.5 if you want text-shadow, erase if not needed to avoid bloat. */
-	text-shadow: none; /* use only if no text-shadow is being used; prevents other things from applying text-shadow to your things. erase if not needed to avoid bloat. /*
 	color: rgb(var(--custom-color)); /* necessary to make stuff work */
 
 	--callout-icon: ''; /* use lucide icons. erase if not needed to avoid bloat. */
@@ -249,9 +263,10 @@ span.no-ts {
 	*/
 .signature, .biography, .menuu, .passives, .neutral,
 [data-callout="signature"], [data-callout="biography"], [data-callout="menuu"], [data-callout="passives"], [data-callout="neutral"], 
-[data-href*="signature" i], [data-href*="biography" i], [data-href*="menuu" i], [data-href*="passives" i], [data-href*="neutral" i],
-.tag[href*="signature" i], .tag[href*="biography" i], .tag[href*="menuu" i], .tag[href*="passives" i], .tag[href*="neutral" i],
-[data-href*="Floor Power" i], [data-href*="Ceiling Power" i], [data-href*="Final Power" i]
+[data-href*="signature" i], [data-href*="biography" i], [data-href*="menuu" i], [data-href*="passive" i], [data-href*="neutral" i],
+[href*="signature" i], [href*="biography" i], [href*="menuu" i], [href*="passive" i], [href*="neutral" i],
+[data-href*="Floor" i][data-href*="Power" i], [data-href*="Ceiling" i][data-href*="Power" i], [data-href*="Final" i][data-href*="Power" i],
+[href*="Floor" i][href*="Power" i], [href*="Ceiling" i][href*="Power" i], [href*="Final" i][href*="Power" i]
 {
 	--custom-color: 153, 153, 153;
 	--custom-color-2: none;
@@ -259,7 +274,9 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
@@ -267,7 +284,7 @@ span.no-ts {
 .inv,
 [data-callout="inv"],
 [data-href*="Inventory" i],
-.tag[href*="Inventory" i]
+[href*="Inventory" i]
 {
 	--custom-color: 145, 101, 72;
 	--custom-color-2: 0, 0, 0, 0; 
@@ -285,7 +302,7 @@ span.no-ts {
 .inv,
 [data-callout="inv"],
 [data-href*="Inventory" i],
-.tag[href*="Inventory" i]
+[href*="Inventory" i]
 {
 	--custom-color: 145, 101, 72;
 	--custom-color-2: none;
@@ -293,7 +310,9 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 
 	--callout-icon: lucide-backpack;
@@ -302,7 +321,7 @@ span.no-ts {
 .cyber,
 [data-callout="cyber"],
 [data-href*="Cyberware" i],
-.tag[href*="Cyberware" i]
+[href*="Cyberware" i]
 {
 	--custom-color: 189, 155, 46;
 	--custom-color-2: none;
@@ -310,16 +329,18 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 
 	--callout-icon: lucide-square-activity;
 }
 
-.hum,
-.callout[data-callout="hum"],
-[data-href*="Humanity" i],
-.tag[href*="Humanity" i]
+.hum, .solstice,
+[data-callout="hum"], [data-callout="solstice"],
+[data-href*="Humanity" i], [data-href*="solstic" i],
+[href*="Humanity" i], [href*="solstic" i]
 {
 	--custom-color: 80, 196, 37; 
 	--custom-color-2: none;
@@ -327,14 +348,16 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
 .humlow,
 [data-callout="humlow"],
-[data-href*="Low Humanity" i], [data-href*="Humanity Loss" i],
-.tag[href*="Low Humanity" i], .tag[href*="Humanity Loss" i]
+[data-href*="Low" i][data-href*="Humanity" i], [data-href*="Humanity" i][data-href*="Loss" i],
+[href*="Low" i][href*="Humanity" i], [href*="Humanity" i][href*="Loss" i]
 {
 	--custom-color: 208, 67, 57;
 	--custom-color-2: none;
@@ -342,14 +365,16 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
 .stats,
 [data-callout="stats"],
 [data-href*="stats" i],
-.tag[href*="stats" i]
+[href*="stats" i]
 {
 	--custom-color: 46, 189, 110;
 	--custom-color-2: none;
@@ -357,7 +382,9 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 
 	--callout-icon: lucide-waypoints;
@@ -366,7 +393,7 @@ span.no-ts {
 .plus, .positive,
 [data-callout="plus"], [data-callout="positive"],
 [data-href*="plus" i], [data-href*="positive" i],
-.tag[href*="plus" i], .tag[href*="positive" i]
+[href*="plus" i], [href*="positive" i]
 {
 	--custom-color: 66, 196, 37;
 	--custom-color-2: none;
@@ -374,7 +401,9 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 
 	--callout-icon: lucide-plus;
@@ -383,7 +412,7 @@ span.no-ts {
 .minus, .negative,
 [data-callout="minus"], [data-callout="negative"],
 [data-href*="minus" i], [data-href*="negative" i],
-.tag[href*="minus" i], .tag[href*="negative" i]
+[href*="minus" i], [href*="negative" i]
 {
 	--custom-color: 196, 37, 66;
 	--custom-color-2: none;
@@ -391,15 +420,17 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 
 	--callout-icon: lucide-minus;
 }
 .rolls, .body, .reflex, .tech, .int, .intel, .cool, .attributes,
 [data-callout="rolls"], [data-callout="body"], [data-callout="reflex"], [data-callout="tech"], [data-callout="int"], [data-callout="intel"], [data-callout="cool"], [data-callout="attributes"],
-[data-href*="rolls" i], [data-href*="body" i], [data-href*="reflexes" i], [data-href*="technicality" i], [data-href*="intelligence" i], [data-href*="cool" i], [data-href*="attributes" i], [data-href*="attribute" i],
-.tag[href*="rolls" i], .tag[href*="body" i], .tag[href*="reflexes" i], .tag[href*="technicality" i], .tag[href*="intelligence" i], .tag[href*="cool" i], .tag[href*="attributes" i], .tag[href*="attribute" i]
+[data-href*="rolls" i], [data-href*="body" i], [data-href*="reflexes" i], [data-href*="technicality" i], [data-href*="intelligence" i], [data-href*="cool" i], [data-href*="attribute" i],
+[href*="rolls" i], [href*="body" i], [href*="reflexes" i], [href*="technical" i], [href*="intelligence" i], [href*="cool" i], [href*="attribute" i]
 {
 	--custom-color: 69, 179, 124;
 	--custom-color-2: none;
@@ -407,14 +438,16 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
  
 .combat,
 [data-callout="combat"],
 [data-href*="combat" i],
-.tag[href*="combat" i]
+[href*="combat" i]
 {
 	--custom-color: 230, 96, 96;
 	--custom-color-2: none;
@@ -422,7 +455,9 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 
 	--callout-icon: lucide-sword;
@@ -431,7 +466,7 @@ span.no-ts {
 .sneak,
 [data-callout="sneak"],
 [data-href*="sneak" i],
-.tag[href*="sneak" i]
+[href*="sneak" i]
 {
 	--custom-color: 154, 96, 230;
 	--custom-color-2: none;
@@ -439,7 +474,9 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 
 	--callout-icon: lucide-eye-closed;
@@ -448,7 +485,7 @@ span.no-ts {
 .mental,
 [data-callout="mental"],
 [data-href*="mental" i],
-.tag[href*="mental" i]
+[href*="mental" i]
 {
 	--custom-color: 96, 165, 230;
 	--custom-color-2: none;
@@ -456,7 +493,9 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 
 	--callout-icon: lucide-brain;
@@ -465,7 +504,7 @@ span.no-ts {
 .defense,
 [data-callout="defense"],
 [data-href*="defense" i],
-.tag[href*="defense" i]
+[href*="defense" i]
 {
 	--custom-color: 230, 172, 96;
 	--custom-color-2: none;
@@ -473,7 +512,9 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 
 	--callout-icon: lucide-shield;
@@ -481,8 +522,8 @@ span.no-ts {
 
 .soulstats,
 [data-callout="soulstats"], [data-callout-metadata*="s."],
-[data-href*="soul stats" i],
-.tag[href*="soul stats" i]
+[data-href*="soul" i][data-href*="stats" i],
+[href*="soul" i][href*="stats" i]
 {
 	--custom-color: 114, 81, 190;
 	--custom-color-2: none;
@@ -490,7 +531,9 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));;
 }
 
@@ -500,7 +543,7 @@ span.no-ts {
 .actions, .action, .stun,
 [data-callout="actions"], [data-callout="action"], [data-callout="stun"],
 [data-href*="actions" i], [data-href*="action" i], [data-href*="stun" i],
-.tag[href*="actions" i], .tag[href*="action" i], .tag[href*="stun" i]
+[href*="actions" i], [href*="action" i], [href*="stun" i]
 {
 	--custom-color: 235, 147, 32;
 	--custom-color-2: none;
@@ -508,14 +551,16 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
 .poise,
 [data-callout="poise"],
 [data-href*="poise" i],
-.tag[href*="poise" i]
+[href$="poise" i], [href*="on"][href*="crit"]
 {
 	--custom-color: 200,208,208;
 	--custom-color-2: none;
@@ -523,29 +568,33 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
 .scorch,
 [data-callout="scorch"],
-[data-href*="scorching" i],
-.tag[href*="scorching" i]
+[data-href*="scorching" i], [data-href*="scorched" i],
+[href*="scorching" i], [href*="scorched" i]
 {
-	--custom-color: 200,208,208;
+	--custom-color: 218, 73, 34;
 	--custom-color-2: none;
 	--custom-hover-mix-color: 255, 255, 255; 
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
 .burn,
 [data-callout="burn"],
 [data-href$="burn" i],
-.tag[href$="burn" i]
+[href$="burn" i]
 {
 	--custom-color: 255,120,31;
 	--custom-color-2: none;
@@ -553,14 +602,16 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
 .igni,
 [data-callout="igni"],
 [data-href*="Ignition" i],
-.tag[href*="Ignition" i]
+[href*="Ignition" i]
 {
 	--custom-color: 251, 174, 9;
 	--custom-color-2: none;
@@ -568,14 +619,16 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
 .bleed, .vengeance, .onimark, .unbreak,
 [data-callout="bleed"], [data-callout="vengeance"], [data-callout="onimark"], [data-callout="unbreak"], 
-[data-href*="Bloodloss" i], [data-href*="vengeance" i], [data-href*="Mark of the Oni" i], [data-href*="Unbreakable" i], [data-href*="Unbreakables" i], [data-href*="Unbreakable Skill" i], [data-href*="Unbreakable Skills" i], 
-.tag[href*="Bloodloss" i], .tag[href*="vengeance" i], .tag[href*="Mark of the Oni" i], .tag[href*="Unbreakable" i], .tag[href*="Unbreakables" i], .tag[href*="Unbreakable Skill" i], .tag[href*="Unbreakable Skills" i]
+[data-href*="Bloodloss" i], [data-href*="vengeance" i], [data-href*="Mark" i][data-href*="of" i][data-href*="the" i][data-href*="Oni" i], [data-href*="Unbreakable" i], 
+[href*="Bloodloss" i], [href*="vengeance" i], [href*="Mark" i][href*="of" i][href*="the" i][href*="Oni" i], [href*="Unbreakable" i]
 {
 	--custom-color: 223, 21, 7;
 	--custom-color-2: none;
@@ -583,29 +636,49 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
+	color: rgb(var(--custom-color));
+}
+
+.skill,
+[data-callout=skill],
+[data-href*="Skill" i],
+[href*="Skill" i] {
+	--custom-color: 219, 219, 219;
+	--custom-color-2: none;
+	--custom-hover-mix-color: 255, 255, 255; 
+
+	--custom-font-weight: bold;
+
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
 .hemo, .cracked,
 [data-callout="hemo"], [data-callout="cracked"],
 [data-href*="Hemorrhage" i], [data-href*="cracked" i], 
-.tag[href*="Hemorrhage" i], .tag[href*="cracked" i]
+[href*="Hemorrhage" i], [href*="cracked" i]
 {
-	--custom-color: 198,16,0;
+	--custom-color: 129, 11, 0;
 	--custom-color-2: none;
 	--custom-hover-mix-color: 255, 255, 255; 
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
 .bf, .bloodflame,
 [data-callout="bf"], [data-callout="bloodflame"],
 [data-href*="bloodflame" i], [data-href*="Seared" i], [data-href*="Enflamed" i],
-.tag[href*="bloodflame" i], .tag[href*="Seared" i], .tag[href*="Enflamed" i]
+[href*="bloodflame" i], [href*="Seared" i], [href*="Enflamed" i]
 {
 	--custom-color: 71, 0, 0; 
 	--custom-color-2: 224, 6, 2;
@@ -624,7 +697,7 @@ span.no-ts {
 .vital,
 [data-callout="vital"],
 [data-href*="vitality" i],
-.tag[href*="vitality" i]
+[href*="vitality" i]
 {
 	--custom-color: 12,230,141;
 	--custom-color-2: none;
@@ -632,14 +705,16 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
 .downed,
 [data-callout="downed"],
 [data-href*="downed" i],
-.tag[href*="downed"]
+[href*="downed" i]
  {
 	--custom-color: 234, 95, 29;
 	--custom-color-2: none;
@@ -647,14 +722,16 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
 .dd,
 [data-callout="dd"],
-[data-href*="Death's Door" i],
-.tag[href*="Death's door" i]
+[data-href*="Death" i][data-href*="Door" i],
+[href*="Death" i][href*="door" i]
 {
 	--custom-color: 224, 0, 0;
 	--custom-color-2: none;
@@ -662,14 +739,16 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
 .ddrec,
 [data-callout="ddrec"],
-[data-href*="Death's Door Recovery" i],
-.tag[href*="Death's door recovery" i]
+[data-href*="Death" i][data-href*="Door" i][data-href*="Recovery" i],
+[href*="Death" i][href*="door" i][href*="recovery" i]
 {
 	--custom-color: 191, 187, 187;
 	--custom-color-2: none;
@@ -677,14 +756,16 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
 .cog,
 [data-callout="cog"],
 [data-href*="cognitive" i],
-.tag[href*="cognitive" i]
+[href*="cognitive" i]
 {
 	--custom-color:33, 132, 237;
 	--custom-color-2: none;
@@ -692,14 +773,16 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
 .phys,
 [data-callout="phys"],
 [data-href*="Physical" i]
-.tag[href*="Physical" i]
+[href*="Physical" i]
 {
 	--custom-color: 224, 26, 30;
 	--custom-color-2: none;
@@ -707,14 +790,16 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
 .guardbreak, .guardbroken,
 [data-callout="guardbreak"], [data-callout="guardbroken"],
 [data-href*="Guardbreak" i], [data-href*="Guardbroken" i], 
-.tag[href*="Guardbreak" i], .tag[href*="Guardbroken" i]
+[href*="Guardbreak" i], [href*="Guardbroken" i]
 {
 	--custom-color: 116, 6, 2;
 	--custom-color-2: none;
@@ -722,14 +807,16 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
 .tremor,
 [data-callout="tremor"],
 [data-href*="Tremor" i],
-.tag[href*="Tremor" i]
+[href*="Tremor" i]
 {
 	--custom-color: 236, 182, 121;
 	--custom-color-2: none;
@@ -737,14 +824,16 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
 .shock,
 [data-callout="shock"],
-[data-href*="Seisimic Shock" i], 
-.tag[href*="Seisimic-Shock" i]
+[data-href*="Seisimic" i][data-href*="Shock" i], 
+[href*="Seisimic" i][href*="Shock" i]
 {
 	--custom-color: 242, 168, 84;
 	--custom-color-2: none;
@@ -752,14 +841,16 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
 .hemoshock,
 [data-callout="hemoshock"], 
-[data-href*="Seisimic Hemorrhage" i], 
-.tag[href*="Seisimic-Hemorrhage" i]
+[data-href*="Seisimic" i][data-href*="Hemorrhage" i], 
+[href*="Seisimic" i][href*="Hemorrhage" i]
 {
 	--custom-color: 159, 45, 30;
 	--custom-color-2: none;
@@ -767,14 +858,16 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
 .tox,
 [data-callout="tox"], 
 [data-href*="Toxin" i],
-.tag[href*="Toxin" i]
+[href*="Toxin" i]
 {
 	--custom-color: 62, 212, 60;
 	--custom-color-2: none;
@@ -782,14 +875,16 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
 .stealth, .cloaked,
 [data-callout="stealth"], [data-callout="cloaked"],
 [data-href*="Stealth" i], [data-href*="Cloaked" i],
-.tag[href*="Stealth" i], .tag[href*="Cloaked" i] 
+[href*="Stealth" i], [href*="Cloaked" i] 
 {
 	--custom-color: 117, 73, 204;
 	--custom-color-2: none;
@@ -797,14 +892,16 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
 .void,
 [data-callout="void"],
 [data-href*="void" i],
-.tag[href*="void" i]
+[href*="void" i]
 {
 	--custom-color: 12, 12, 22;
 	--custom-color-2: 62, 30, 204;
@@ -822,7 +919,7 @@ span.no-ts {
 .deathblight, .db,
 [data-callout="deathblight"], [data-callout="db"],
 [data-href*="deathblight" i], 
-.tag[href*="deathblight" i] {
+[href*="deathblight" i] {
 	--custom-color: 13, 13, 14;
 	--custom-color-2: 108, 107, 121;
 	--custom-hover-mix-color: 0, 0, 0; 
@@ -839,7 +936,7 @@ span.no-ts {
 .venom,
 [data-callout="venom"],
 [data-href*="Venom" i], 
-.tag[href*="Venom" i]
+[href*="Venom" i]
 {
 	--custom-color: 62, 30, 204;
 	--custom-color-2: none;
@@ -847,14 +944,16 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
 .poiseven,
 [data-callout="poiseven"],
 [data-href*="Envenoming" i], 
-.tag[href*="Envenoming" i]
+[href*="Envenoming" i]
 {
 	--custom-color: 68, 4, 151;
 	--custom-color-2: none;
@@ -862,14 +961,16 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
 .poiseburn, 
 [data-callout="poiseburn"],
 [data-href*="Poise" i][data-href*="Scorching" i],
-.tag[href*="Poise-Scorching" i]
+[href*="Poise" i][href*="Scorching" i]
 {
 	--custom-color: 234, 93, 35;
 	--custom-color-2: none;
@@ -877,29 +978,33 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
 .poisebleed, .poisehemo,
 [data-callout="poisebleed"], [data-callout="poisehemo"],
 [data-href*="Poise" i][data-href*="Hemorrhage" i],
-.tag[href*="Poise-Hemorrhage" i]
+[href*="Poise" i][href*="Hemorrhage" i]
 {
-	--custom-color: 68, 4, 151;
+	--custom-color: 198,16,0;
 	--custom-color-2: none;
 	--custom-hover-mix-color: 255, 255, 255; 
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
 .tremorhemo, 
 [data-callout="tremorhemo"],
 [data-href*="Tremor" i][data-href*="Hemorrhage" i],
-.tag[href*="Tremor-Hemorrhage" i]
+[href*="Tremor" i][href*="Hemorrhage" i]
 {
 	--custom-color: 210, 74, 40;
 	--custom-color-2: none;
@@ -907,14 +1012,16 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
 .crit, 
 [data-callout="crit"],
 [data-href*="Critical" i],
-.tag[href*="Critical" i]
+[href*="Critical" i]
 {
 	--custom-color: 248, 219, 155;
 	--custom-color-2: none;
@@ -922,14 +1029,19 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
+	--text-shadow-1: none;
+	--text-shadow-2: none;
+	--text-shadow-3: none;
 	color: rgb(var(--custom-color));
 }
 
 .stance,
 [data-callout="stance"],
 [data-href*="Stance" i],
-.tag[href*="Stance" i]
+[href*="Stance" i]
 {
 	--custom-color: 213, 162, 32;
 	--custom-color-2: none;
@@ -937,14 +1049,16 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
 .stancebreak, 
 [data-callout="stancebreak"], 
 [data-href*="Stancebreak" i], [data-href*="Stancebroken" i],
-.tag[href*="Stancebreak" i], .tag[href*="Stancebroken" i]
+[href*="Stancebreak" i], [href*="Stancebroken" i]
 {
 	--custom-color: 245, 199, 36;
 	--custom-color-2: none;
@@ -952,14 +1066,16 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
-.sheath, 
-[data-callout="sheath"],
-[data-href*="Sheathed" i],
-.tag[href*="Sheathed" i]
+.sheath, .matplane,
+[data-callout="sheath"],[data-callout="material"],
+[data-href*="Sheathed" i],[data-href*="Material" i],
+[href*="Sheathed" i],[href*="Material" i]
 {
 	--custom-color: 199, 210, 224;
 	--custom-color-2: none;
@@ -967,14 +1083,16 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
 .unsheath, 
 [data-callout="unsheath"],
 [data-href*="Unsheathed" i],
-.tag[href*="Unsheathed" i]
+[href*="Unsheathed" i]
 {
 	--custom-color: 141, 178, 226;
 	--custom-color-2: none;
@@ -982,14 +1100,16 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
 .awakened, 
 [data-callout="awakened"], 
 [data-href*="Awakened" i], 
-.tag[href*="Awakened" i]
+[href*="Awakened" i]
 {
 	--custom-color: 197, 9, 15;
 	--custom-color-2: none;
@@ -997,14 +1117,16 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
-.soul,
-[data-callout="soul"], 
-[data-href*="Soul" i],
-.tag[href*="Soul" i]
+.soul, .ethereal,
+[data-callout="soul"], [data-callout="ethereal"], 
+[data-href*="Soul" i],[data-href*="Ethereal" i],
+[href*="Soul" i],[href*="Ethereal" i]
 {
 	--custom-color: 180, 133, 249;
     --custom-color-2: none;
@@ -1012,14 +1134,16 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
 .shatt, .shattered, .frag,
 [data-callout="shatt"], [data-callout="shattered"], [data-callout="frag"],
 [data-href*="Shattered" i], [data-href*="fragility" i],
-.tag[href*="Shattered" i], .tag[href*="fragility" i]
+[href*="Shattered" i], [href*="fragility" i]
 {
 	--custom-color: 179, 11, 18;
 	--custom-color-2: none;
@@ -1027,15 +1151,17 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
 
 .frac1,
 [data-callout="frac1"],
-[data-href*="Soul Fracture I" i],
-.tag[href="Soul Fracture I" i]
+[data-href*="Soul" i][data-href*="Fracture" i][data-href*="I" i],
+[href*="Soul" i][href*="Fracture" i][href*="I" i]
 {
 	--custom-color: 156, 85, 163;
 	--custom-color-2: none;
@@ -1043,14 +1169,16 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
 .frac2, 
 [data-callout="frac2"],
-[data-href*="Soul Fracture II" i],
-.tag[href="Soul Fracture II" i]
+[data-href*="Soul" i][data-href*="Fracture" i][data-href*="II" i],
+[href*="Soul" i][href*="Fracture" i][href*="II" i]
 {
 	--custom-color: 147, 58, 118;
 	--custom-color-2: none;
@@ -1058,14 +1186,16 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
 .frac3,
 [data-callout="frac3"], 
-[data-href*="Soul Fracture III" i],
-.tag[href="Soul Fracture III" i]
+[data-href*="Soul" i][data-href*="Fracture" i][data-href*="III" i],
+[href*="Soul" i][href*="Fracture" i][href*="III" i]
 {
 	--custom-color: 174, 35, 84;
 	--custom-color-2: none;
@@ -1073,28 +1203,33 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
 .frac4,
 [data-callout="frac4"],
 [data-href*="Soul Fracture IV" i],
-.tag[href="Soul Fracture IV" i] {
+[href*="Soul" i][href*="Fracture" i][href*="IV" i]
+{
 	--custom-color: 175, 22, 50;
 	--custom-color-2: none;
 	--custom-hover-mix-color: 255, 255, 255; 
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
-.nimius, .infernal,
-[data-callout="nimius"], [data-callout="infernal"],
-[data-href*="Nimius" i], [data-href*="infernal" i],
-.tag[href*="Nimius" i], .tag[href*="infernal" i]
+.nimius, .infernal, .infernus, .unchained,
+[data-callout="nimius"], [data-callout="infern"], [data-callout="unchain"],
+[data-href*="Nimius" i], [data-href*="infern" i], [data-href*="unchained"],
+[href*="Nimius" i], [href*="infern" i], [href*="unchained" i]
 {
 	--custom-color: 167, 7, 28;
 	--custom-color-2: none;
@@ -1102,14 +1237,16 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
-.aether, .indomitable,
-[data-callout="aether"], [data-callout="indomitable"],
-[data-href*="Aether" i], [data-href*="indomitable" i],
-.tag[href*="Aether" i], .tag[href*="indomitable" i]
+.aether, .indomitable, .equinox, 
+[data-callout="aether"], [data-callout="indomitable"], [data-callout="equinox"],
+[data-href*="Aether" i], [data-href*="indomitable" i], [data-href*="equino" i],
+[href*="Aether" i], [href*="indomitable" i], [href*="equino" i]
 {
 	--custom-color: 93, 161, 217;
 	--custom-color-2: none;
@@ -1117,14 +1254,16 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
-.aurora, .unyielding,
-[data-callout="aurora"], [data-callout="unyielding"],
-[data-href*="aurora" i], [data-href*="unyielding" i],
-.tag[href*="Aurora" i], .tag[href*="unyielding" i] 
+.aurora, .elysian, .elysium, .unyielding,
+[data-callout="aurora"], [data-callout="unyielding"], [data-callout="elysian"], [data-callout="elysium"],
+[data-href*="aurora" i], [data-href*="unyielding" i], [data-href*="elysi" i],
+[href*="Aurora" i], [href*="unyielding" i], [data-href*="elysi" i]
 {
 	--custom-color: 241, 200, 146;
 	--custom-color-2: none;
@@ -1132,14 +1271,16 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
-.noctis, 
-[data-callout="noctis"],
-[data-href*="Noctis" i],
-.tag[href*="Noctis" i]
+.noctis, .astplane,
+[data-callout="noctis"], [data-callout="astral"],
+[data-href*="Noctis" i], [data-href*="astral" i][data-href*="plane" i],
+[href*="Noctis" i], [href*="astral" i][href*="plane" i]
 {
 	--custom-color: 152, 54, 197;
 	--custom-color-2: none;
@@ -1147,28 +1288,32 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
 .radiance, 
 [data-callout="radiance"],
 [data-href*="Radiance" i],
-.tag[href*="Radiance" i] {
+[href*="Radiance" i] {
 	--custom-color: 226, 173, 56;
 	--custom-color-2: none;
 	--custom-hover-mix-color: 255, 255, 255; 
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
 .blinded,
 [data-callout="blinded"],
 [data-href*="blinded" i], 
-.tag[href*="blinded" i] 
+[href*="blinded" i] 
 {
 	--custom-color: 255, 250, 130;
 	--custom-color-2: none;
@@ -1176,14 +1321,16 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
 .daybreak, .daybroken,
 [data-callout="daybreak"], [data-callout="daybroken"], 
 [data-href*="daybreak" i], [data-href*="daybroken" i], 
-.tag[href*="daybreak" i], .tag[href*="daybroken" i]
+[href*="daybreak" i], [href*="daybroken" i]
 {
 
 	--custom-color: 24, 17, 2;
@@ -1202,7 +1349,7 @@ span.no-ts {
 .despair, 
 [data-callout="despair"],
 [data-href*="despair" i],
-.tag[href*="despair" i]
+[href*="despair" i]
 {
 
 	--custom-color: 14, 13, 26;
@@ -1218,10 +1365,12 @@ span.no-ts {
 	color: rgb(var(--custom-color));
 }
 
+
+
 .dark, 
 [data-callout="dark"],
 [data-href*="darkness" i],
-.tag[href*="darkness" i]
+[href*="darkness" i]
 {
 	--custom-color: 123, 43, 180;
 	--custom-color-2: none;
@@ -1229,14 +1378,16 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
 .adark,
 [data-callout="adark"],
-[data-href*="Absolute Darkness" i],
-.tag[href*="Absolute Darkness" i]
+[data-href*="Absolute" i][data-href*="Darkness" i],
+[href*="Absolute" i][href*="darkness" i]
 {
 	--custom-color: 0, 1, 5;
 	--custom-color-2: 53, 7, 122;
@@ -1254,7 +1405,7 @@ span.no-ts {
 .charge,
 [data-callout="charge"],
 [data-href*="charge" i],
-.tag[href*="charge" i]
+[href*="charge" i]
 {
 	--custom-color: 49, 150, 242;
 	--custom-color-2: none;
@@ -1262,28 +1413,32 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
 .overcharge, 
 [data-callout="overcharge"],
 [data-href*="overcharge" i],
-.tag[href*="overcharge" i] {
+[href*="overcharge" i] {
 	--custom-color: 93, 246, 246;
 	--custom-color-2: none;
 	--custom-hover-mix-color: 255, 255, 255; 
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
 .san, .sanity, .calm,
 [data-callout="san"], [data-callout="sanity"], [data-callout="calm"],
 [data-href*="san" i], [data-href*="sanity" i], [data-href*="calm" i], 
-.tag[href*="san" i], .tag[href*="sanity" i], .tag[href*="calm" i] 
+[href*="san" i], [href*="sanity" i], [href*="calm" i] 
 {
 	--custom-color: 136, 219, 255;
 	--custom-color-2: none;
@@ -1291,14 +1446,16 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
 .san2, 
 [data-callout="san2"], 
 [data-href*="composed" i],
-.tag[href*="composed" i] 
+[href*="composed" i] 
 {
 	--custom-color: 142, 169, 199;
 	--custom-color-2: none;
@@ -1306,14 +1463,16 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
 .san3, 
 [data-callout="san3"], 
 [data-href*="Nervous" i], 
-.tag[href*="Nervous" i] 
+[href*="Nervous" i] 
 {
 	--custom-color: 147, 127, 151;
 	--custom-color-2: none;
@@ -1321,14 +1480,16 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
 .san4,
 [data-callout="san4"],
 [data-href*="Delirous" i],
-.tag[href*="Delirous" i]
+[href*="Delirous" i]
 {
 	--custom-color: 152, 85, 103;
 	--custom-color-2: none;
@@ -1336,14 +1497,16 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
 .san5, .panic, .panicking,
 [data-callout="san5"], [data-callout="panic"], [data-callout="panicking"], 
 [data-href*="Panic" i], [data-href*="Panicking" i], 
-.tag[href*="panic" i], .tag[href*="panicking" i]
+[href*="panic" i], [href*="panicking" i]
 {
 	--custom-color: 158, 35, 47;
 	--custom-color-2: none;
@@ -1351,14 +1514,16 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
 .psy, .psychosis, .psychotic, .der, .deranged,
 [data-callout="psy"], [data-callout="psychotic"], [data-callout="psychosis"], [data-callout="der"], [data-callout="deranged"], 
 [data-href*="psychosis" i], [data-href*="psychotic" i], [data-href*="deranged" i],
-.tag[href*="psychosis" i], .tag[href*="psychotic" i], .tag[href*="deranged" i]
+[href*="psychosis" i], [href*="psychotic" i], [href*="deranged" i]
 {
 	--custom-color: 139, 16, 28;
 	--custom-color-2: none;
@@ -1366,14 +1531,16 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
 .expertise, .exp,
 [data-callout="expertise"], [data-callout="exp"],
 [data-href*="expertise" i],
-.tag[href*="expertise" i] 
+[href*="expertise" i] 
 {
 	--custom-color: 138, 190, 255;
 	--custom-color-2: none;
@@ -1381,14 +1548,16 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
 
 .tactic, .tactics, .tac,
 [data-callout="tactic"], [data-callout="tactics"], [data-callout="tac"],
 [data-href*="tactic" i], [data-href*="tactics" i],
-.tag[href*="tactic" i], .tag[href*="tactics" i]
+[href*="tactic" i], [href*="tactics" i]
 {
 	--custom-color: 96, 157, 241;
 	--custom-color-2: none;
@@ -1396,6 +1565,8 @@ span.no-ts {
 
 	--custom-font-weight: bold;
 
-	text-shadow: none;
+	--text-shadow-1: rgba(var(--custom-color), 0);
+	--text-shadow-2: rgba(var(--custom-color-2), 0);
+	--text-shadow-3: rgba(var(--custom-color-2), 0);
 	color: rgb(var(--custom-color));
 }
