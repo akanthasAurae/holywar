@@ -34,7 +34,7 @@ tags:
 > 
 > You can imagine non-euclidean as knowing you, and everything you know, is within what seems like **an infinite amount of space**; and upon opening a trapdoor and crawling out and upwards, you see that you were actually inside a small little puddle on the floor all along. And so was everything, your universe, your planet, your people, *everything.* And the place you just walked into *also* has space as far as the eye can see.
 > 
- Except, well, <strong class=aether>finding the trapdoor needs some magic. Literally.</strong>
+> Except, well, <strong class=aether>finding the trapdoor needs some magic. Literally.</strong>
 > 
 > An example of the above is that *everything humans have*, including the *stars, other planets, and even the Milky Way* are all within the <strong class=solstice>Solsticial Realm</strong>; but, somehow, <strong class=equinox>other realms still exist, like Equinox,</strong> and **cannot be accessed through intergalactic travel** as humans have <strong class=aether>kind of lost the thing that let them see the damn trapdoor in question.</strong>
 > 
