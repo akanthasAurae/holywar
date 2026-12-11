@@ -9,10 +9,10 @@ tags:
 <h1 class="stance"> Stance </h1>
 
 > [!stance|status|none] 
-> <img src="stance.png" class="floatl"><span> Every character begins an encounter with 1 <img src="stance.png" class="icon"> <span class=stance>Stance</span>, representing balance and combat footing. A single <img src="stance.png" class="icon"> <span class=stance>Stance</span> can store up to 8 Posture Points (PP).</span>
+> <img src="stance.png" class="floatl"><span> Every character begins an encounter with 1 <img src="stance.png" class="icon"> <span class=stance>Stance</span>, representing balance and combat footing. A single <img src="stance.png" class="icon"> <span class=stance>Stance</span> can store up to <strong>8 Posture Points (PP)</strong>.</span>
 > 
-> ![[stance.png|icon]] <span class=stance>Stance</span> is lost when a character takes damage that exceeds 50% of their maximum HP at once, it can additionally be lowered when Posture Points are maxed out, or when affected by statuses that disrupt stability, such as ![[tremor.png|icon]] [[Tremor]]. If a character has more than one ![[stance.png|icon]] <span class=stance>Stance</span>, losing a stack will shortly ![[stun.png|icon]] <span class=stun>Stagger</span> the character instead. When a character's ![[stance.png|icon]] <span class=stance>Stance</span> is reduced to 0, they become ![[stancebreak.png|18]] [[Stancebroken]]. 
-> *(Posture Points increase by an amount equal to the damage taken, which is stored. At the end of each turn, the stored amount is halved. If the remaining Posture Points fall below 20% of their maximum capacity, they are reset to 0.)*
+> ![[stance.png|icon]] <span class=stance>Stance</span> is lost when a character takes damage that exceeds 50% of their current [[Vitality|Vital State]] at once, it can additionally be lowered when <strong>Posture Points</strong> are maxed out, or when affected by statuses that disrupt stability, such as ![[tremor.png|icon]] [[Tremor]]. If a character has more than one ![[stance.png|icon]] <span class=stance>Stance</span>, losing a stack will shortly ![[stun.png|icon]] <span class=stun>Stagger</span> the character instead. When a character's ![[stance.png|icon]] <span class=stance>Stance</span> is reduced to 0, they become ![[stancebreak.png|icon]] [[Stancebroken]]. 
+> *(Stance works inward compared to [[Vitality]]. **Posture Points** increase by an amount equal to the damage taken, which is stored. At the end of each turn, the stored amount is halved. If the remaining Posture Points fall below 20% of their maximum capacity, they are reset to 0.)*
 > 
 > *Specific Perks or Equipment can increase the Posture Points within each <img src="stance.png" class="icon"> <span class=stance>Stance</span>*
 > 
