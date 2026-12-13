@@ -56,9 +56,9 @@ title: Mechanics
 
 ![[Guardbroken]]
 
-### [[Critical Hit]]
+### [[Critical Strike]]
 
-![[Critical Hit]]
+![[Critical Strike]]
 
 ### [[Aether]]
 

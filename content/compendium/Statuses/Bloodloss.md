@@ -16,19 +16,27 @@ tags:
 <h3 class="bleed">Tier II - Damage Increase</h1>
 
 > [!bleed|status|none]
->  <img src="blood.png" class="floatl"><span> When triggered, <img src="hemo.png" class="icon"> <span class=hemo>Hemorrhage</span> deals fixed damage equal to 60% of the target's <img src="vital.png" class="icon"> <span class=vital>Vital State</span>.</span>
+>  <img src="blood.png" class="floatl"><span> <img src="hemo.png" class="icon"> <span class=hemo>Hemorrhage</span> damage increased</span>
+>  
+>  When triggered, <img src="hemo.png" class="icon"> <span class=hemo>Hemorrhage</span> deals fixed damage equal to 60% of the target's <img src="vital.png" class="icon"> <span class=vital>Vital State</span>.</span>
 
 <h3 class="bleed">Tier III - Damage Increase</h1>
 
 > [!bleed|status|none]
->  <img src="blood.png" class="floatl"><span> When triggered, <img src="hemo.png" class="icon"> <span class=hemo>Hemorrhage</span> consumes one of the unit’s <img src="vital.png" class="icon"> <span class=vital>Vitality</span>.</span><br>
+>  <img src="blood.png" class="floatl"><span> <img src="hemo.png" class="icon"> <span class=hemo>Hemorrhage</span> damage furthermore increased.</span>
+>  
+>  When triggered, <img src="hemo.png" class="icon"> <span class=hemo>Hemorrhage</span> consumes one of the unit’s <img src="vital.png" class="icon"> <span class=vital>Vitality</span>.</span><br>
 
 <h3 class="bleed">Tier IV - Damage Increase + Bleeding Effect</h1>
 
 > [!bleed|status|none]
->  <img src="blood.png" class="floatl"><span> When triggered, <img src="hemo.png" class="icon"> <span class=hemo>Hemorrhage</span> consumes one of the unit’s <img src="vital.png" class="icon"> <span class=vital>Vitality</span>, then applies a <img src="blood.png" class="icon"> <span class=bleed>Bleeding</span> effect that deals 2 damage for the next 3 <img src="action.png" class="icon"> <span class=action>Actions</span> performed.</span><br>
+>  <img src="blood.png" class="floatl"><span> <img src="hemo.png" class="icon"> <span class=hemo>Hemorrhage</span> now applies a Bleeding effect.</span>
+>  
+>  When triggered, <img src="hemo.png" class="icon"> <span class=hemo>Hemorrhage</span> consumes one of the unit’s <img src="vital.png" class="icon"> <span class=vital>Vitality</span>, then applies a <img src="blood.png" class="icon"> <span class=bleed>Bleeding</span> effect that deals 2 damage for the next 3 <img src="action.png" class="icon"> <span class=action>Actions</span> performed.</span><br>
 
-<h3 class="bleed">Tier V - Damage Increase + Improved Bleeding Effect</h1>
+<h3 class="bleed">Tier V - Lust Resonance</h1>
 
 >[!bleed|status|none]
->  <img src="blood.png" class="floatl"><span> When triggered, <img src="hemo.png" class="icon"> <span class=hemo>Hemorrhage</span> consumes one of the unit’s <img src="vital.png" class="icon"> <span class=vital>Vitality</span>, then deals fixed damage equal to 25% of the target's <img src="vital.png" class="icon"> <span class=vital>Vital State</span>, furthermore applying a <img src="blood.png" class="icon"> <span class=bleed>Bleeding</span> effect that deals 4 damage for the next 3 <img src="action.png" class="icon"> <span class=action>Actions</span> performed.</span><br>
+>  <img src="blood.png" class="floatl"><span> <img src="hemo.png" class="icon"> <span class=hemo>Hemorrhage</span> deals additional damage and applies more Bleeding.</span>
+>  
+>  When triggered, <img src="hemo.png" class="icon"> <span class=hemo>Hemorrhage</span> consumes one of the unit’s <img src="vital.png" class="icon"> <span class=vital>Vitality</span>, then deals fixed damage equal to 25% of the target's <img src="vital.png" class="icon"> <span class=vital>Vital State</span>, furthermore applying a <img src="blood.png" class="icon"> <span class=bleed>Bleeding</span> effect that deals 4 damage for the next 3 <img src="action.png" class="icon"> <span class=action>Actions</span> performed.</span><br>

@@ -25,7 +25,7 @@ tags:
 > - <span class=cog>Cognitive Actions</span> include any kind of ![[mental.png|icon]] <span class=mental>Mental Actions</span>, such as <span class=cyber>Digital Actions</span> like hacking, or <span class=noctis>Magical Actions</span> such as spellcasting. 
 >  - <span class=stealth>Stealth Actions</span> include any kind of ![[stealth.png|icon]] <span class=sneak>Sneak Actions</span>, such as backstabbing or lying.
 > 
-> Every unit additionally has <span class=sneak>Foresight</span>, a way of passively acknowledging their awareness to their surroundings. A <span class=stealth>Stealth Action</span> must roll higher than the target's <span class=sneak>Foresight</span> to succeed. When losing a <span class=sneak>Foresight</span> check, one becomes susceptible to a ![[crit.png|icon]] [[Critical Hit]]. *(not to be confused with <span class=poise>[On Crit]</span> which can be activated from ![[poise.png|icon]] [[Poise]])*
+> Every unit additionally has <span class=sneak>Foresight</span>, a way of passively acknowledging their awareness to their surroundings. A <span class=stealth>Stealth Action</span> must roll higher than the target's <span class=sneak>Foresight</span> to succeed. When losing a <span class=sneak>Foresight</span> check, one becomes susceptible to a ![[crit.png|icon]] [[Critical Strike]]. *(not to be confused with <span class=poise>[On Crit]</span> which can be activated from ![[poise.png|icon]] [[Poise]])*
 > 
 > The rolling values for these actions can be increased accordingly via the formulas provided below, rounded down:
 > 

@@ -14,6 +14,6 @@ tags:
 > <img src="adark.png" class=floatl> <i class="adark no-b no-mix">"Quote here."</i>
 > 
 > While this effect is active:<br>
-> • This unit can  ![[crit.png|icon]] [[Critical Hit]] any character regardless of state, unless otherwise stated;<br>
-> • When performing a ![[crit.png|icon]] [[Critical Hit]], inflict ![[soulfrac2.png|icon]] [[Soul Fracture II]] and expire this effect; <br>
+> • This unit can  ![[crit.png|icon]] [[Critical Strike]] any character regardless of state, unless otherwise stated;<br>
+> • When performing a ![[crit.png|icon]] [[Critical Strike]], inflict ![[soulfrac2.png|icon]] [[Soul Fracture II]] and expire this effect; <br>
 > • This unit cannot be targeted by attacks until this status expires.
