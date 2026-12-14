@@ -10,6 +10,6 @@ tags:
 <h1 class=defense>Defense Power Up</h1>
 
 > [!defense|status|none]
-> <img src="defup.png" class=floatl> <span>Increase the final value of a  <span class=defense>Defense Roll</span> by this status’ Stack, then remove this status.</span>
+> <img src="defup.png" class=floatl> <span>Increase the value of a  <span class=defense>Defense Roll</span> equal to this Stack.</span>
 > 
 > **Max Stack: 99**
