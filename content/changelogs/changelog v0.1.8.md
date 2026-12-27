@@ -12,7 +12,7 @@ tags:
 
 <h2 class=plus>[vyx] added:</h2>
 
-- added [[Sanity]], [[Psychosis]], [[Deranged]], and [[Charge]]
+- added [[Sanity]], [[Withdrawal]], [[Outburst]], and [[Charge]]
 - added [[Attributes]], [[Tactic]] and [[Expertise]]
 - added classes for ``sanity``:
 	- ``sanity`` is aliased with ``san`` and ``calm``

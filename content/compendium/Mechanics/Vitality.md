@@ -13,7 +13,7 @@ tags:
 > ![[vital.png|icon|20]] <span class=vital>A Vital State</span> is lost when it loses all its hit points or when it is explicitly removed by status effect or skill. When a character has no ![[vital.png|icon|20]] <span class=vital>Vital States</span> remaining, they are either ![[downed.png|icon|20]] [[Downed]] or placed into ![[dd.png|icon|20]] [[Death's Door]], depending on the character's traits, the mission itself or the current circumstance.
 > *(Damage exceeding a Vital State's remaining HP does not carry over to the next ![[vital.png|icon|20]] <span class=vital>Vital State</span> unless the excess damage exceeds 100% of its maximum HP. If it does, the Vital State's maximum HP is subtracted from the excess damage, and any remaining damage carries over to the next ![[vital.png|icon|20]] <span class=vital>Vital State</span>.)*
 > 
-> *Specific Perks or Equipment can increase the Hit Points gained per* ![[vital.png|icon|20]] <span class=vital>Vitality</span>
+> *Hit Points increase by 0.5 every level up and can also be increased by specific perks, traits and equipment.*
 > 
 > 
 > A character can gain additional ![[vital.png|icon|20]] <span class=vital>Vitality</span> through investments in <span class=body>Body</span>:<br>

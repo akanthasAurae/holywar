@@ -8,11 +8,9 @@ tags:
 <h1 class="hum">Humanity</h1>
 
 > [!hum|none]
-> *<b class="hum pure">Humanity</b> is what keeps one sane.*
+> *<b class="hum pure">Humanity</b> is what keeps a human sane from the cold technology of this age. It replaces Sanity if a unit has any cybernetic implants equipped.
 > 
-> As a stat, it has a base of **100** alongside a <span class="hum">Humanity Modifier</span>.
-> <br>`(Technical + Intelligence) / ((Body/5) + (Reflexes/5)) = Humanity Modifier`
-> <br>This modifier is then multiplied by the unit’s level; which will then be added to the base. 
+> As a stat, it has a base of **20** alongside a <span class="hum">Humanity Modifier</span> that increases it by 0.5 every level up. This <span class="hum">Humanity Modifier</span> can be lower or higher depending on a character's background and attributes. 
 > 
 > It can be gained and lowered via actions that impact one’s psyche. If one reaches their <span class="humlow">Low Humanity Threshold</span>, they will become unstable and will start showing proper <span class="cyber">Cyberpsychosis</span> symptoms. If by chance the value reaches zero, then the unit will become indiscriminate and will be labelled as a <span class="cyber">Cyberpsycho</span>.
 > 

@@ -1,12 +1,11 @@
 ---
 tags:
   - sanity
-  - psychosis
-  - intelligence
+  - withdrawal
   - mechanics
 ---
 
-<h1 class=psy>Psychosis</h1>
+<h1 class=psy>Withdrawal</h1>
 
 > [!psy|status|none]
 > <img src="psy.png" class="floatl"><span> idfk what to put here </span>
