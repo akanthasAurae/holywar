@@ -23,10 +23,12 @@ tags:
 > 
 > Units that have higher <span class=intel>Intelligence</span> than <span class=tech>Technicality</span> enter ![[psy.png|icon]] [[Withdrawal]] when their ![[sanity.png|icon]] <span class=sanity>Sanity</span> is depleted, and units that have higher <span class=tech>Technicality</span> than <span class=intel>Intelligence</span> enter ![[der.png|icon]] [[Outburst]] instead.
 > 
-> > [!san]- Sanity increasing factors
+> > [!san|no-icon]+ Sanity increasing factors
 > >
+> > <p style="display: none;">this line fixes that bullshit sorry</p>
+> > 
 > > **Resting**
-> > <br>• Restore 20% ![[sanity.png|icon]] <span class="san">Sanity</span> for every non-participated Mission
+> > <br>• Restore 20% ![[sanity.png|icon]] <span class=san>Sanity</span> for every non-participated Mission
 > > 
 > > **Healing from Death's Door or Downed**
 > > <br>• Restore 1 ![[sanity.png|icon]] <span class="san">Sanity</span> per 2 ![[vital.png|icon|20]] [[Vitality|HP]] recovered
@@ -35,7 +37,9 @@ tags:
 > > <br>• Restore 2 ![[sanity.png|icon]] <span class="san">Sanity</span>
 > > <br>• Gain +1 extra ![[sanity.png|icon]] <span class="san">Sanity</span>, if the clash was struggling or hopeless
 >
-> > [!san5]- Sanity decreasing factors
+> > [!san5|no-icon]- Sanity decreasing factors
+> >
+> > <p style="display: none;">this line fixes that bullshit sorry</p>
 > >
 > >**On Kill**
 > ><br>• Lose 5 <span class="hum">Humanity</span> vs. Enemy

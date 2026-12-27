@@ -5,9 +5,9 @@ tags:
   - mechanics
 ---
 
-<h1 class=psy>Withdrawal</h1>
+<h1 class=panic>Withdrawal</h1>
 
-> [!psy|status|none]
+> [!panic|status|none]
 > <img src="psy.png" class="floatl"><span> idfk what to put here </span>
 > 
 > deez nuts

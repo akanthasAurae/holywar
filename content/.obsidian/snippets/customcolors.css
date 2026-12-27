@@ -10,6 +10,7 @@
     --custom-color-3: color-mix(in hsl, rgb(var(--custom-color)) 50%, rgb(var(--custom-color-2)) 50%); /* we don't even use this... oh well */
 
 	--custom-font-weight: normal;
+	--custom-font-weight: normal;
 	--custom-font-style: normal;
 	--custom-font-variant: normal;
 
@@ -1520,10 +1521,10 @@ span.no-ts {
 	color: rgb(var(--custom-color));
 }
 
-.psy, .psychosis, .psychotic, .der, .deranged,
-[data-callout="psy"], [data-callout="psychotic"], [data-callout="psychosis"], [data-callout="der"], [data-callout="deranged"], 
-[data-href*="psychosis" i], [data-href*="psychotic" i], [data-href*="deranged" i],
-[href*="psychosis" i], [href*="psychotic" i], [href*="deranged" i]
+.psy, .der, .withdrawal, .outburst, .panic2,
+[data-callout="psy"], [data-callout="der"], [data-callout="withdrawal"], [data-callout="outburst"], [data-callout="panic2"], 
+[data-href*="psychosis" i], [data-href*="psychotic" i], [data-href*="deranged" i], [data-href*="withdrawal" i], [data-href*="outburst" i],
+[href*="psychosis" i], [href*="psychotic" i], [href*="deranged" i], [href*="withdrawal" i], [href*="outburst" i]
 {
 	--custom-color: 139, 16, 28;
 	--custom-color-2: none;
